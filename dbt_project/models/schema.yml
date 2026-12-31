@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_customer_accounts
+    description: "Cleaned customer account records"
+    columns:
+      - name: account_id
+        tests:
+          - not_null
+          - unique
+      - name: tier
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["enterprise", "growth", "starter"]
+
+  - name: stg_service_events
+    description: "Cleaned service interaction events with SLA breach indicator"
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              to: stg_customer_accounts
+              field: account_id
+      - name: channel
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["voice", "web", "email"]
+      - name: stage
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["inquiry", "qualified", "converted", "closed"]
+
+  - name: mart_daily_conversion_kpis
+    description: "Daily regional conversion rates and average response latency"
+    columns:
+      - name: event_date
+        tests:
+          - not_null
+      - name: conversion_rate_pct
+        tests:
+          - not_null
+
+  - name: mart_sla_breach_summary
+    description: "SLA breach rate aggregated by customer tier"
+    columns:
+      - name: tier
+        tests:
+          - not_null
+          - unique
