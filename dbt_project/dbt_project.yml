@@ -1,0 +1,14 @@
+name: "lodeeka_analytics_demo"
+version: "1.0.0"
+config-version: 2
+
+profile: "analytics_sqlite"
+
+model-paths: ["models"]
+
+models:
+  lodeeka_analytics_demo:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
