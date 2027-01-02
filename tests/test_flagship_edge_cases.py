@@ -94,7 +94,8 @@ def test_demo_pipeline_and_ndjson_export():
 
 def test_table_schema_contract_column_names():
     contract = TableSchemaContract(table_name="t", columns=(ColumnContract("a", "INT"), ColumnContract("b", "TEXT")))
-    assert list(contract.column_names()) == ["a", "b"]
+    # Column names are an unordered set; Python randomizes string hashes per process.
+    assert contract.column_names() == {"a", "b"}
 
 
 def test_cli_main_runs_cleanly(capsys):
