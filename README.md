@@ -77,3 +77,15 @@ sql-dbt-quality
 ## 6. Security & Scope Boundary
 
 This repository is strictly a **standalone, synthetic open-source reference kit** designed for reproducible engineering verification, architecture evaluation, and CI testing. It contains **no production credentials, no private endpoints, and no proprietary application internals**. See [`SECURITY.md`](SECURITY.md) for responsible disclosure guidelines and [`LICENSE`](LICENSE) for MIT licensing terms.
+## Multi-Language Implementations
+
+Alongside the primary Python package in `src/`, this repository includes native, zero-dependency ports of its core domain engine under `implementations/`:
+
+| Language | Folder | Local Verification Command |
+| :--- | :--- | :--- |
+| **TypeScript** | `implementations/typescript/` | `node --test implementations/typescript/index.test.ts` |
+| **Go** | `implementations/go/` | `cd implementations/go && go test ./...` |
+| **Java 21** | `implementations/java/` | `javac implementations/java/*.java && java -cp implementations/java CoreEngineTest` |
+| **C11** | `implementations/c/` | `gcc -std=c11 -Wall -Wextra -Werror implementations/c/test_core.c -o /tmp/test_core && /tmp/test_core` |
+| **C# / .NET 8** | `implementations/csharp/` | `dotnet test implementations/csharp/CoreEngine.csproj` |
+| **SQLite SQL** | `implementations/sql/` | `sqlite3 :memory: < implementations/sql/schema.sql` |
